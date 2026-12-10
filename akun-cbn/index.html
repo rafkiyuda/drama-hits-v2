@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<title>Akun CBN · Satu kunci untuk seluruh rumah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--b:#1b67b2;--b2:#0d3f7a;--bg:#f3f6fb;--card:#fff;--tx:#14213d;--mu:#6b7690;--line:#e3e8f2;--ok:#12a150;--okbg:#e7f7ee;--warn:#b7791f;--red:#e8194f;--y:#ffc400}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:#dfe6f1;color:var(--tx);display:flex;justify-content:center}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+.i.s{width:16px;height:16px}.i.l{width:26px;height:26px}
+.phone{position:relative;width:430px;height:100vh;background:var(--bg);overflow:hidden}
+.app{position:absolute;inset:0 0 68px;overflow-y:auto;scrollbar-width:none}.app::-webkit-scrollbar{display:none}
+.app.full{bottom:0}
+@media (max-width:500px){.phone{width:100%;height:100dvh}}
+.top{background:linear-gradient(160deg,var(--b),var(--b2));color:#fff;padding:18px 18px 70px}
+.top .row{display:flex;align-items:center;gap:10px}
+.top .logo{background:#fff;border-radius:10px;padding:5px 8px;display:flex}.top .logo img{height:20px}
+.top h1{font-size:22px;margin-top:16px}.top p{opacity:.85;font-size:14px;margin-top:4px}
+.top .bell{margin-left:auto;position:relative}.top .bell i{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--y);border:2px solid var(--b)}
+.wrap{padding:0 16px 24px;margin-top:-52px;display:grid;gap:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 4px 16px #0d3f7a14}
+.card h3{font-size:16px}.card .sub{color:var(--mu);font-size:13px;margin-top:2px}
+.ok{display:flex;gap:12px;align-items:center;background:var(--okbg);border:1px solid #bfe8cf;border-radius:14px;padding:12px 14px}
+.ok .c{width:36px;height:36px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.ok b{display:block;font-size:14.5px;color:#0b6b36}.ok span{font-size:12.5px;color:#2f7a52}
+.plan{display:flex;align-items:center;gap:12px}
+.plan .ic{width:44px;height:44px;border-radius:12px;background:#e8f1fb;color:var(--b);display:grid;place-items:center;flex:none}
+.plan b{display:block}.plan small{color:var(--mu);font-size:13px}
+.tag{margin-left:auto;font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.tag.g{background:var(--okbg);color:var(--ok)}.tag.b{background:#e8f1fb;color:var(--b)}.tag.y{background:#fff6d6;color:var(--warn)}
+.sec{font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.4px;margin:6px 2px -4px}
+.app-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.app-row+.app-row{border-top:1px solid var(--line)}
+.alogo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800;font-size:12px}
+.alogo.dh{background:#111;color:#fff;font-size:10.5px;line-height:1.05;text-align:center}.alogo.dh em{font-style:normal;color:var(--red);display:block}
+.alogo.pg{background:#fff;border:1px solid var(--line)}.alogo.pg img{width:38px}
+.alogo.cp{background:#fff6d6;color:var(--warn)}
+.app-row b{display:block;font-size:15px}.app-row small{display:block;color:var(--mu);font-size:12.5px;line-height:1.4}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px;font-weight:700;font-size:15px;width:100%}
+.btn-b{background:var(--b);color:#fff}.btn-o{border:1.5px solid var(--b);color:var(--b)}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.fld input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;outline:0;background:#fff}
+.fld input:focus{border-color:var(--b)}
+.err{color:var(--red);font-size:12.5px;margin-top:6px}
+.demo{display:flex;gap:8px;align-items:center;background:#fff6d6;border:1px dashed #e0b84a;color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px}
+.used{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.used span{display:flex;gap:6px;align-items:center;font-size:12.5px;background:#f1f4fa;border-radius:20px;padding:5px 10px}
+.note{display:flex;gap:8px;align-items:flex-start;color:var(--mu);font-size:12.5px;line-height:1.45}
+.mem{display:flex;align-items:center;gap:12px;padding:12px 0}
+.mem+.mem{border-top:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;background:#dbe7f6;color:var(--b)}
+.av.k{background:#dff5e8;color:var(--ok)}.av.s{background:#fde8ef;color:var(--red)}
+.mem b{display:block;font-size:15px}.mem small{color:var(--mu);font-size:12.5px}
+.mem .tags{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;font-size:14px}
+.sw+.sw{border-top:1px solid var(--line)}
+.sw small{display:block;color:var(--mu);font-size:12px}
+.tg{width:44px;height:26px;border-radius:20px;background:#cfd6e3;position:relative;flex:none;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
+.tg.on{background:var(--ok)}.tg.on::after{left:21px}
+.nt{display:flex;gap:12px;padding:12px 0}
+.nt+.nt{border-top:1px solid var(--line)}
+.nt .alogo{width:40px;height:40px;border-radius:10px}
+.nt b{font-size:14px;font-weight:600;display:block;line-height:1.35}.nt small{color:var(--mu);font-size:12.5px}
+.nt .amt{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum div{background:#f1f4fa;border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-size:18px}.sum small{color:var(--mu);font-size:12px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:68px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mu);position:relative}
+.tabbar a.on{color:var(--b);font-weight:600}
+.tabbar a em{position:absolute;top:8px;left:calc(50% + 6px);font-style:normal;background:var(--red);color:#fff;font-size:10px;border-radius:10px;padding:0 5px}
+.tabbar[hidden]{display:none}
+.login{min-height:100%;background:#fff;padding:28px 20px}
+.login .logo img{height:34px}
+.login h1{font-size:26px;margin:26px 0 6px}.login p{color:var(--mu);font-size:14.5px;margin-bottom:22px;line-height:1.5}
+.login .fld{margin-bottom:14px}
+.modal{position:absolute;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end}
+.modal[hidden]{display:none}
+.mc{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px 18px 26px;display:grid;gap:12px}
+.toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-30px);opacity:0;background:#14213d;color:#fff;border-radius:20px;padding:9px 16px;font-size:13.5px;transition:.25s;z-index:30;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="app" id="app"></div>
+  <nav class="tabbar" id="tab"></nav>
+  <div class="modal" id="modal" hidden><div class="mc" id="mc"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="icons.js"></script>
+<script>
+(() => {
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const ic = (n, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24">${IC[n] || ""}</svg>`;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const app = $("#app"), tab = $("#tab");
+  const K = "akun-cbn";
+  const fresh = () => ({ in: false, fam: [{ n: "Budi", r: "Pemilik akun", t: "o" }, { n: "Sari", r: "Anggota rumah", t: "s" }, { n: "Dimas", r: "Profil anak · 15 tahun", t: "k", mode: true, notif: true }] });
+  let S; try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(K) || "{}")); } catch { S = fresh(); }
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch {} };
+  const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 2000); };
+  const dh = `<span class="alogo dh"><span>Drama<em>Hits</em></span></span>`, pg = `<span class="alogo pg"><img src="pg.png" alt="Pasar Games" /></span>`;
+  const NOTIFS = [
+    [pg, "Dimas top up 170 Diamond Mobile Legends", "Pasar Games · Hari ini 19.42", "Rp42.900"],
+    [dh, "Dimas menonton Legenda Putra Mahkota (Semua Umur), Ep. 4", "DramaHits · Hari ini 18.10", ""],
+    [pg, "Dimas booking 1 match Mabar VIP dengan SuhuLingNoCam", "Pasar Games · Kemarin 20.05", "Rp10.000"],
+    [dh, "Judul 17+ disembunyikan dari profil Dimas", "DramaHits · Mode Anak aktif", ""],
+  ];
+  function top(title, sub) {
+    return `<div class="top"><div class="row"><span class="logo"><img src="cbn.png" alt="CBN" /></span><b style="font-size:15px">Akun CBN</b><a class="bell" href="#/notif">${ic("bell")}<i></i></a></div><h1>${title}</h1><p>${sub}</p></div>`;
+  }
+  function tabs(k) {
+    tab.innerHTML = [["benefit", "home", "Benefit"], ["keluarga", "users", "Keluarga"], ["notif", "bell", "Notifikasi"], ["profil", "user", "Profil"]].map(([h, i, l]) => `<a href="#/${h}" class="${h === k ? "on" : ""}">${ic(i)}${l}${h === "notif" ? "<em>4</em>" : ""}</a>`).join("");
+  }
+  function masuk() {
+    tab.hidden = true; app.classList.add("full");
+    app.innerHTML = `<div class="login"><span class="logo"><img src="cbn.png" alt="CBN" /></span>
+      <h1>Masuk dengan Akun CBN</h1><p>Satu akun untuk seluruh rumah. Benefit DramaHits dan Pasar Games aktif otomatis dari tagihan CBN Fiber.</p>
+      <div id="st"><div class="fld"><label>Nomor pelanggan CBN atau nomor HP terdaftar</label><input id="acc" inputmode="numeric" placeholder="cth. 1029384756" /><div class="err" id="ae"></div></div>
+      <button class="btn btn-b" id="otp">Kirim kode OTP</button></div>
+      <div class="used"><span>${ic("tv", "s")}DramaHits</span><span>${ic("game", "s")}Pasar Games</span><span>${ic("phone", "s")}diCBN</span></div>
+      <div class="note" style="margin-top:18px">${ic("shield", "s")}<span>Tidak ada password baru. Kode OTP dikirim ke nomor yang terdaftar di tagihan, dan CBN tidak pernah meminta kode ini.</span></div></div>`;
+    $("#otp").onclick = () => {
+      const a = $("#acc").value.trim(); if (a.length < 6) return ($("#ae").textContent = "Masukkan nomor yang valid.");
+      $("#st").innerHTML = `<div class="fld"><label>Nomor pelanggan</label><input value="${esc(a)}" disabled /></div>
+        <p style="margin:0 0 12px;font-size:14px">Kode OTP dikirim lewat WhatsApp ke <b>••••${esc(a.slice(-3))}</b>.</p>
+        <div class="demo" style="margin-bottom:14px">${ic("key", "s")}Demo prototipe: kode OTP <b>123456</b></div>
+        <div class="fld"><label>Kode OTP</label><input id="code" inputmode="numeric" maxlength="6" placeholder="6 digit" /><div class="err" id="ce"></div></div>
+        <button class="btn btn-b" id="ver">Masuk</button>`;
+      $("#ver").onclick = () => { if ($("#code").value.trim() !== "123456") return ($("#ce").textContent = "Kode salah. Untuk demo pakai 123456."); S.in = true; save(); location.hash = "#/benefit/baru"; };
+    };
+  }
+  function benefit(baru) {
+    app.innerHTML = top("Rumah Budi", "CBN Fiber 100 Mbps · 3 anggota") + `<div class="wrap">
+      ${baru ? `<div class="ok"><span class="c">${ic("check")}</span><div><b>Benefit rumah aktif</b><span>Dikenali dari tagihan CBN Fiber, aktif 2 menit setelah pembayaran.</span></div></div>` : ""}
+      <div class="card plan"><span class="ic">${ic("home", "l")}</span><div><b>CBN Fiber 100 Mbps</b><small>ID pelanggan 1029••••56 · tagihan lunas</small></div><span class="tag g">Aktif</span></div>
+      <div class="sec">BENEFIT DI SELURUH APLIKASI</div>
+      <div class="card">
+        <div class="app-row">${dh}<div><b>DramaHits</b><small>Semua episode tanpa koin untuk tiap anggota rumah</small></div><span class="tag g">Aktif</span></div>
+        <div class="app-row">${pg}<div><b>Pasar Games</b><small>Harga pelanggan 5%, tier Silver Mabar VIP, garansi pasti masuk</small></div><span class="tag g">Aktif</span></div>
+        <div class="app-row"><span class="alogo cp">${ic("sparkle", "l")}</span><div><b>Cybro Poin Rumah</b><small>1.250 poin · Level 2 · tukar jadi potongan tagihan</small></div><span class="tag y">1.250</span></div>
+      </div>
+      <div class="card"><div class="note">${ic("info", "s")}<span>Satu Customer ID menghubungkan ketiganya. Data dipakai sesuai persetujuan pemilik akun (UU PDP).</span></div></div>
+    </div>`;
+  }
+  function keluarga() {
+    const kid = S.fam.find((f) => f.t === "k");
+    app.innerHTML = top("Grup Keluarga", `${S.fam.length} dari 6 anggota · tiap anggota punya akun sendiri`) + `<div class="wrap">
+      <div class="card">${S.fam.map((f) => `<div class="mem"><span class="av ${f.t}">${esc(f.n[0])}</span><div><b>${esc(f.n)}</b><small>${esc(f.r)}</small></div><div class="tags">${f.t === "o" ? `<span class="tag b">${ic("crown", "s")} Pemilik</span>` : f.t === "k" ? `<span class="tag y">Mode Anak</span>` : `<span class="tag g">Aktif</span>`}</div></div>`).join("")}</div>
+      ${kid ? `<div class="sec">PENGATURAN PROFIL ${esc(kid.n.toUpperCase())}</div><div class="card">
+        <div class="sw"><div>Mode Anak<small>DramaHits hanya menampilkan judul Semua Umur dan 13+</small></div><button class="tg ${kid.mode ? "on" : ""}" data-k="mode"></button></div>
+        <div class="sw"><div>Kabari saya setiap transaksi<small>Top up dan booking di Pasar Games langsung masuk ke Notifikasi</small></div><button class="tg ${kid.notif ? "on" : ""}" data-k="notif"></button></div></div>` : ""}
+      <button class="btn btn-b" id="inv">${ic("send")}Undang anggota lewat WhatsApp</button>
+    </div>`;
+    $$("[data-k]").forEach((b) => (b.onclick = () => { kid[b.dataset.k] = !kid[b.dataset.k]; save(); keluarga(); }));
+    $("#inv").onclick = () => {
+      $("#mc").innerHTML = `<h3>Undang anggota rumah</h3><div class="fld"><label>Nama</label><input id="mn" placeholder="cth. Rina" /></div>
+        <div class="sw" style="border:0;padding:0"><div>Profil anak (13–17 tahun)<small>Mode Anak dan notifikasi aktif otomatis</small></div><button class="tg" id="mk"></button></div>
+        <button class="btn btn-b" id="ms">Kirim link undangan</button><button class="btn btn-o" id="mx">Batal</button>`;
+      $("#modal").hidden = false; let kidF = false;
+      $("#mk").onclick = () => { kidF = !kidF; $("#mk").classList.toggle("on", kidF); };
+      $("#mx").onclick = () => ($("#modal").hidden = true);
+      $("#ms").onclick = () => { const n = $("#mn").value.trim(); if (!n) return; if (S.fam.length >= 6) return toast("Maksimal 6 anggota"); S.fam.push(kidF ? { n, r: "Profil anak", t: "k", mode: true, notif: true } : { n, r: "Anggota rumah", t: "s" }); save(); $("#modal").hidden = true; keluarga(); toast("Undangan terkirim lewat WhatsApp"); };
+    };
+  }
+  function notif() {
+    app.innerHTML = top("Notifikasi Orang Tua", "Anak tetap bebas memakai aplikasi, orang tua selalu tahu") + `<div class="wrap">
+      <div class="card sum"><div><b>Rp52.900</b><small>Belanja Dimas minggu ini</small></div><div><b>3 jam 20 m</b><small>Tontonan Dimas minggu ini</small></div></div>
+      <div class="card">${NOTIFS.map(([l, t, s, a]) => `<div class="nt">${l}<div style="flex:1;min-width:0"><b>${esc(t)}</b><small>${esc(s)}</small></div>${a ? `<span class="amt">${a}</span>` : ""}</div>`).join("")}</div>
+      <div class="card"><div class="note">${ic("info", "s")}<span>Notifikasi juga dikirim ke aplikasi diCBN. Tidak perlu menyetujui tiap transaksi; atur di Grup Keluarga.</span></div></div>
+    </div>`;
+  }
+  function profil() {
+    app.innerHTML = top("Profil", "Budi · pemilik akun") + `<div class="wrap"><div class="card">
+      <div class="sw"><div>Nomor terdaftar<small>0812••••4756</small></div>${ic("chev")}</div>
+      <div class="sw"><div>Persetujuan data<small>Atur data apa yang dibagikan antar aplikasi</small></div>${ic("chev")}</div>
+      <div class="sw"><div>Perangkat yang masuk<small>4 perangkat</small></div>${ic("chev")}</div></div>
+      <button class="btn btn-o" id="out">${ic("logout")}Keluar</button></div>`;
+    $("#out").onclick = () => { S = fresh(); save(); location.hash = "#/masuk"; };
+  }
+  function route() {
+    const [, a = "", b = ""] = location.hash.split("/");
+    $("#modal").hidden = true; tab.hidden = false; app.classList.remove("full"); app.scrollTop = 0;
+    if (!S.in || a === "masuk" || !a) { if (S.in && !a) { location.hash = "#/benefit"; return; } return masuk(); }
+    ({ benefit: () => benefit(b === "baru"), keluarga, notif, profil }[a] || benefit)();
+    tabs(a);
+  }
+  addEventListener("hashchange", route); route();
+})();
+</script>
+</body>
+</html>
