@@ -27,29 +27,49 @@
   $("#sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 
 
-  /* ---------- Panduan: di mana saja perubahan kami ---------- */
-  const GUIDE = [
-    ["Masuk dengan Akun CBN", "Profil → Masuk dengan Akun CBN (OTP demo 123456)", "Kredensial dikirim lewat email, panduan saling bertentangan", "Nomor pelanggan/HP + OTP, benefit rumah langsung aktif", () => { location.hash = "#/profil"; setTimeout(() => { const b = $("[data-login]"); if (b) b.click(); }, 150); }],
-    ["Gratis semua episode untuk CBN Fiber", "Buka episode 11 lalu pilih CBN Fiber", "Semua orang harus beli koin", "Rumah CBN Fiber: semua episode tanpa koin", () => { location.hash = "#/tonton/kawin-kontrak-ceo/11"; }],
-    ["Episode 1–10 gratis + jalur gratis", "Halaman drama dan pop-up episode terkunci", "Langsung diminta koin", "Ep. 1–10 gratis; setelahnya iklan berhadiah, koin, atau CBN", () => { location.hash = "#/drama/kawin-kontrak-ceo"; }],
-    ["Label usia di tiap poster", "Semua poster + filter usia di Kategori", "Label usia tidak tampil di poster", "SU, 13+, 17+ tampil jelas dan bisa difilter", () => { location.hash = "#/beranda/kategori"; }],
-    ["Mode Anak", "Profil → Profil Penonton → Dimas (setelah masuk)", "Satu profil untuk semua umur", "Profil anak menyembunyikan judul 17+", () => { location.hash = "#/profil"; }],
-    ["Lanjut Tonton + putar otomatis", "Tonton satu episode, lalu kembali ke Untukmu", "Tontonan terakhir hanya ada di Daftarku", "Baris Lanjut Tonton dan episode berikutnya diputar otomatis", () => { location.hash = "#/tonton/skandal-hari-pernikahan/1"; }],
-    ["Akan Tayang + Ingatkan saya", "Beranda → Terbaru → Akan Tayang", "Daftar Akan Tayang tanpa pengingat", "Judul baru tiap Jumat 19.00, tombol Ingatkan saya", () => { location.hash = "#/beranda/terbaru/akan"; }],
-    ["Cybro Poin", "Profil (setelah masuk): check-in harian, +5 poin per episode", "Menonton tidak memberi hadiah", "Tontonan dan check-in jadi poin untuk potongan tagihan", () => { location.hash = "#/profil"; }],
+  /* ---------- Panduan langkah demi langkah ---------- */
+  const STEPS = [
+    { h: "#/", sel: ".cbn", t: "Masuk dengan Akun CBN", d: "Pelanggan CBN Fiber cukup masuk sekali, semua episode langsung gratis untuk seluruh rumah.", a: "Kredensial dikirim lewat email", b: "Nomor pelanggan/HP + OTP" },
+    { h: "#/", sel: ".grid .age", t: "Label usia di tiap poster", d: "Setiap judul menampilkan <b>SU</b>, <b>13+</b>, atau <b>17+</b> supaya orang tua langsung tahu.", a: "Label usia tidak tampil di poster", b: "Label jelas di setiap poster" },
+    { h: "#/beranda/kategori", sel: ".krow + .krow", t: "Filter berdasarkan usia", d: "Di Kategori, tonton hanya judul yang sesuai usia.", a: "Belum bisa memilih berdasarkan label usia", b: "Filter Semua Umur, 13+, 17+" },
+    { h: "#/beranda/terbaru/akan", sel: ".remind", t: "Ingatkan saya", d: "Judul baru tayang tiap Jumat 19.00. Ketuk <b>Ingatkan saya</b> supaya dapat notifikasi saat episode 1 tayang.", a: "Daftar Akan Tayang tanpa pengingat", b: "Pengingat judul baru" },
+    { h: "#/drama/kawin-kontrak-ceo", sel: ".free-note", t: "Episode 1–10 gratis", d: "Semua orang bisa menonton 10 episode pertama tanpa koin. Episode berikutnya bertanda gembok.", a: "Langsung diminta koin", b: "10 episode pertama gratis" },
+    { h: "#/tonton/kawin-kontrak-ceo/11", sel: "#sheet .opt.cbn", top: true, t: "Tiga jalur membuka episode", d: "Saat episode terkunci, pilih <b>gratis dengan CBN Fiber</b>, iklan berhadiah, atau koin.", a: "Hanya bisa beli koin", b: "Ada jalur gratis" },
+    { h: "#/profil", sel: ".cbnbox", t: "Masuk di Profil", d: "Ketuk <b>Masuk dengan Akun CBN</b>, isi nomor pelanggan, lalu kode OTP demo <b>123456</b>.", a: "Login lewat kredensial email", b: "OTP, benefit langsung aktif" },
+    { h: "#/profil", sel: ".cbnbox", t: "Cybro Poin dan check-in", d: "Setelah masuk, tiap episode selesai memberi <b>+5 Cybro Poin</b>, dan check-in harian memberi poin tambahan.", a: "Menonton tidak memberi hadiah", b: "Poin untuk potongan tagihan" },
+    { h: "#/profil", sel: "#prof,.group ~ .group", t: "Mode Anak", d: "Setelah masuk, buka <b>Profil Penonton → Dimas</b>. Judul 17+ otomatis disembunyikan.", a: "Satu profil untuk semua umur", b: "Profil anak terpisah" },
+    { h: "#/", sel: ".hrow,.grid .pc", t: "Lanjut Tonton", d: "Episode berikutnya diputar otomatis, dan tontonan terakhir muncul di <b>Lanjut Tonton</b> di halaman Untukmu.", a: "Tontonan terakhir hanya di Daftarku", b: "Langsung di Untukmu" },
   ];
-  const guideHtml = () => `<div class="g-logo"><b>Drama</b>Hits <span style="font-weight:500;font-size:15px;color:#999">v2 · Prototipe</span></div>
-    <p class="g-sub">Klon aplikasi DramaHits dengan perbaikan dari tim OneShot. Klik salah satu poin untuk langsung mencobanya. Koin, poin, dan pembayaran hanya simulasi.</p>
-    ${GUIDE.map(([t, w, a, b], i) => `<button class="g-it" data-gi="${i}"><b><em>${i + 1}</em>${t}</b><p><s>Sebelum:</s> ${a}<br/><i>Sesudah:</i> ${b}</p><small>Coba: ${w}</small></button>`).join("")}
-    <button class="g-it" id="greset" style="text-align:center;color:#999;font-size:13px">Atur ulang data demo</button>`;
-  const bindGuide = (root) => {
-    $$("[data-gi]", root).forEach((b) => (b.onclick = () => { closeSheet(); GUIDE[+b.dataset.gi][4](); }));
-    const r = $("#greset", root); if (r) r.onclick = () => { S = fresh(); save(); closeSheet(); location.hash = "#/"; route(); toast("Data demo diatur ulang"); };
-  };
-  $("#guide").innerHTML = guideHtml(); bindGuide($("#guide"));
-  $("#guideFab").innerHTML = `${ic("sparkle", "s")}Yang baru`;
-  $("#guideFab").onclick = () => { sheet(guideHtml().replace('class="g-logo"', 'class="g-logo" style="margin-bottom:4px"')); bindGuide($("#sheet")); };
-
+  let ti = -1;
+  function tourGo(i) {
+    ti = i; if (i < 0 || i >= STEPS.length) return tourEnd();
+    const s = STEPS[i]; $("#tour").hidden = false;
+    $("#tcard").style.opacity = 0;
+    if (location.hash !== s.h) location.hash = s.h; else route();
+    setTimeout(() => {
+      const ph = $(".phone").getBoundingClientRect();
+      let el = s.sel.split(",").map((q) => $(q)).find(Boolean);
+      if (el) { el.scrollIntoView({ block: s.top ? "nearest" : "center" }); }
+      setTimeout(() => {
+        const sp = $("#spot"), card = $("#tcard");
+        if (el) { const r = el.getBoundingClientRect(); Object.assign(sp.style, { left: r.left - ph.left - 6 + "px", top: r.top - ph.top - 6 + "px", width: r.width + 12 + "px", height: r.height + 12 + "px", opacity: 1 }); }
+        else sp.style.opacity = 0;
+        card.innerHTML = `<button class="sk" id="tsk">Lewati</button><div class="st">LANGKAH ${i + 1} DARI ${STEPS.length}</div><h3>${s.t}</h3><p>${s.d}</p>
+          <div class="ba"><s>Sebelum:</s> ${s.a}<br/><i>Sesudah:</i> ${s.b}</div>
+          <div class="row"><span class="dots">${STEPS.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span>${i ? `<button class="pv" id="tpv">Kembali</button>` : ""}<button class="nx" id="tnx">${i === STEPS.length - 1 ? "Selesai" : "Lanjut"}</button></div>`;
+        const r = el ? el.getBoundingClientRect() : { top: 0, bottom: 0 };
+        const below = r.bottom - ph.top + 16, ch = card.offsetHeight;
+        card.style.top = (s.top || below + ch > ph.height - 10 ? Math.max(12, r.top - ph.top - ch - 16) : below) + "px";
+        card.style.opacity = 1;
+        $("#tnx").onclick = () => tourGo(i + 1);
+        if ($("#tpv")) $("#tpv").onclick = () => tourGo(i - 1);
+        $("#tsk").onclick = tourEnd;
+      }, 250);
+    }, 350);
+  }
+  function tourEnd() { ti = -1; $("#tour").hidden = true; closeSheet(); try { localStorage.setItem("dh-tour", "1"); } catch {} if (location.hash.startsWith("#/tonton")) location.hash = "#/"; }
+  $("#guideFab").innerHTML = `${ic("sparkle", "s")}Panduan`;
+  $("#guideFab").onclick = () => tourGo(0);
   const age = (d) => `<span class="age ${d.age === "17+" ? "a17" : d.age === "Semua Umur" ? "su" : ""}">${d.age === "Semua Umur" ? "SU" : d.age}</span>`;
   const poster = (d, extra = "") => `<div class="post"><img src="${d.img}" alt="" loading="lazy" />${age(d)}${extra}</div>`;
   const pc = (d, extra = "") => `<a class="pc" href="#/drama/${d.id}">${poster(d, extra)}<b>${esc(d.title)}</b><small>${esc(d.genres.join(", "))}</small></a>`;
@@ -315,6 +335,8 @@
     (map[a] || notFound)();
     renderTabs(a === "beranda" || a === "" || a === "cari" || a === "drama" ? "" : a === "tonton" ? "" : a);
   }
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => { if (ti < 0) route(); else route(); });
   route();
+  let seen = null; try { seen = localStorage.getItem("dh-tour"); } catch {}
+  if (!seen && !document.body.classList.contains("ss")) setTimeout(() => tourGo(0), 600);
 })();
