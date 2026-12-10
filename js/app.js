@@ -26,6 +26,30 @@
   $("#sheetBg").onclick = closeSheet;
   $("#sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 
+
+  /* ---------- Panduan: di mana saja perubahan kami ---------- */
+  const GUIDE = [
+    ["Masuk dengan Akun CBN", "Profil → Masuk dengan Akun CBN (OTP demo 123456)", "Kredensial dikirim lewat email, panduan saling bertentangan", "Nomor pelanggan/HP + OTP, benefit rumah langsung aktif", () => { location.hash = "#/profil"; setTimeout(() => { const b = $("[data-login]"); if (b) b.click(); }, 150); }],
+    ["Gratis semua episode untuk CBN Fiber", "Buka episode 11 lalu pilih CBN Fiber", "Semua orang harus beli koin", "Rumah CBN Fiber: semua episode tanpa koin", () => { location.hash = "#/tonton/kawin-kontrak-ceo/11"; }],
+    ["Episode 1–10 gratis + jalur gratis", "Halaman drama dan pop-up episode terkunci", "Langsung diminta koin", "Ep. 1–10 gratis; setelahnya iklan berhadiah, koin, atau CBN", () => { location.hash = "#/drama/kawin-kontrak-ceo"; }],
+    ["Label usia di tiap poster", "Semua poster + filter usia di Kategori", "Label usia tidak tampil di poster", "SU, 13+, 17+ tampil jelas dan bisa difilter", () => { location.hash = "#/beranda/kategori"; }],
+    ["Mode Anak", "Profil → Profil Penonton → Dimas (setelah masuk)", "Satu profil untuk semua umur", "Profil anak menyembunyikan judul 17+", () => { location.hash = "#/profil"; }],
+    ["Lanjut Tonton + putar otomatis", "Tonton satu episode, lalu kembali ke Untukmu", "Tontonan terakhir hanya ada di Daftarku", "Baris Lanjut Tonton dan episode berikutnya diputar otomatis", () => { location.hash = "#/tonton/skandal-hari-pernikahan/1"; }],
+    ["Akan Tayang + Ingatkan saya", "Beranda → Terbaru → Akan Tayang", "Daftar Akan Tayang tanpa pengingat", "Judul baru tiap Jumat 19.00, tombol Ingatkan saya", () => { location.hash = "#/beranda/terbaru/akan"; }],
+    ["Cybro Poin", "Profil (setelah masuk): check-in harian, +5 poin per episode", "Menonton tidak memberi hadiah", "Tontonan dan check-in jadi poin untuk potongan tagihan", () => { location.hash = "#/profil"; }],
+  ];
+  const guideHtml = () => `<div class="g-logo"><b>Drama</b>Hits <span style="font-weight:500;font-size:15px;color:#999">v2 · Prototipe</span></div>
+    <p class="g-sub">Klon aplikasi DramaHits dengan perbaikan dari tim OneShot. Klik salah satu poin untuk langsung mencobanya. Koin, poin, dan pembayaran hanya simulasi.</p>
+    ${GUIDE.map(([t, w, a, b], i) => `<button class="g-it" data-gi="${i}"><b><em>${i + 1}</em>${t}</b><p><s>Sebelum:</s> ${a}<br/><i>Sesudah:</i> ${b}</p><small>Coba: ${w}</small></button>`).join("")}
+    <button class="g-it" id="greset" style="text-align:center;color:#999;font-size:13px">Atur ulang data demo</button>`;
+  const bindGuide = (root) => {
+    $$("[data-gi]", root).forEach((b) => (b.onclick = () => { closeSheet(); GUIDE[+b.dataset.gi][4](); }));
+    const r = $("#greset", root); if (r) r.onclick = () => { S = fresh(); save(); closeSheet(); location.hash = "#/"; route(); toast("Data demo diatur ulang"); };
+  };
+  $("#guide").innerHTML = guideHtml(); bindGuide($("#guide"));
+  $("#guideFab").innerHTML = `${ic("sparkle", "s")}Yang baru`;
+  $("#guideFab").onclick = () => { sheet(guideHtml().replace('class="g-logo"', 'class="g-logo" style="margin-bottom:4px"')); bindGuide($("#sheet")); };
+
   const age = (d) => `<span class="age ${d.age === "17+" ? "a17" : d.age === "Semua Umur" ? "su" : ""}">${d.age === "Semua Umur" ? "SU" : d.age}</span>`;
   const poster = (d, extra = "") => `<div class="post"><img src="${d.img}" alt="" loading="lazy" />${age(d)}${extra}</div>`;
   const pc = (d, extra = "") => `<a class="pc" href="#/drama/${d.id}">${poster(d, extra)}<b>${esc(d.title)}</b><small>${esc(d.genres.join(", "))}</small></a>`;
@@ -286,7 +310,7 @@
   function route() {
     const [, a = "", b = "", c = ""] = (location.hash || "#/").split("/");
     clearInterval(timer); closeSheet();
-    app.classList.remove("full"); tabbar.hidden = false; app.scrollTop = 0;
+    app.classList.remove("full"); tabbar.hidden = false; app.scrollTop = 0; $("#guideFab").hidden = a === "tonton" || a === "fyp";
     const map = { "": () => beranda(), beranda: () => beranda(b || "untukmu", c), cari, drama: () => drama(b), tonton: () => tonton(b, c), fyp, daftarku: () => daftarku(b || "sedang"), profil };
     (map[a] || notFound)();
     renderTabs(a === "beranda" || a === "" || a === "cari" || a === "drama" ? "" : a === "tonton" ? "" : a);
